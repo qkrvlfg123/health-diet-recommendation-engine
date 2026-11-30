@@ -10,6 +10,11 @@ import recommend as r
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "rule_review.md")
 
 
+def md(text):
+    """마크다운에서 취소선으로 읽히지 않도록 물결표를 이스케이프한다."""
+    return str(text).replace("\\~", "~").replace("~", "\\~")
+
+
 def short(source_ids):
     """근거 ID 뒤에 인용문 첫 문장(최대 40자)을 붙인 짧은 표기를 만듦."""
     out = []
@@ -24,7 +29,7 @@ def table(rows, name_of):
     for x in rows:
         mark = "**" if x["원본_근거수준"] != x["검토_근거수준"] else ""
         lines.append(f"| {x['id']} | {name_of[x['id']]} | {x['원본_근거수준']} | {mark}{x['검토_근거수준']}{mark} | "
-                     f"{x['판정']} | {short(x['source_id'])} | {x['검토내용']} |")
+                     f"{x['판정']} | {short(x['source_id'])} | {md(x['검토내용'])} |")
     return "\n".join(lines)
 
 
