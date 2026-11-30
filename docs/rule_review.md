@@ -28,7 +28,7 @@
 | R014 | 이상지질혈증 / 튀김류 | HIGH | **MEDIUM** | 하향 | E050 Qin P, Zhang M, Han M, et al | 튀김의 근거는 관찰 연구 메타분석(심혈관 사건 RR 1.28, 이질성이 크다). 원본의 조건(조리유 종류에 따라 차이)과도 맞다 |
 | R015 | 이상지질혈증 / 버터·크림·치즈가 많은 메뉴 | HIGH | HIGH | 유지 | E008 Sacks FM, Lichtenstein AH, Wu JHY, et al | R012와 같은 근거 |
 | R016 | 이상지질혈증 / 제과·페이스트리 | MEDIUM | MEDIUM | 유지 | E033 Mozaffarian D, Katan MB, Ascherio A, Sta | 제과류의 트랜스지방 근거는 코호트 종합(에너지 2%당 관상동맥질환 RR 1.23). 수치는 2차 요약에서 확인 |
-| R017 | 이상지질혈증 / 생선·식물성 단백질 | HIGH | HIGH | 유지 | E041 Blanco Mejia S, Messina M, Li SS, et al | 콩 단백질은 무작위 시험 메타분석에서 LDL 약 3~4% 감소. 효과가 작고 저자 이해상충이 있다. 생선에 대한 근거는 이 작업에서 확인하지 않았다 |
+| R017 | 이상지질혈증 / 생선·식물성 단백질 | HIGH | HIGH | 유지 | E041 Blanco Mejia S, Messina M, Li SS, et al | 콩 단백질은 무작위 시험 메타분석에서 LDL 약 3\~4% 감소. 효과가 작고 저자 이해상충이 있다. 생선에 대한 근거는 이 작업에서 확인하지 않았다 |
 | R018 | 이상지질혈증 / 통곡물·채소·콩류 | HIGH | HIGH | 유지 | E034 Brown L, Rosner B, Willett WW, Sacks FM | 대조 시험 67개 메타분석에서 수용성 식이섬유가 LDL을 낮췄다. 실제 섭취 범위에서는 효과가 작다 |
 | R019 | 골다공증 / 칼슘 공급 식품 | HIGH | HIGH | 유지 | E060 Iuliano S, Poon S, Robbins J, et al<br>E035 Bolland MJ, Leung W, Tai V, et al | 노인요양시설 군집 무작위 시험에서 유제품(우유·요거트·치즈) 추가 제공이 전체 골절 33%, 고관절 골절 46% 감소(E060). 그 이전의 체계적 문헌고찰은 식이 칼슘과 골절의 관련을 확인하지 못했다(E035). 근거는 유제품에 대한 것이고 같은 규칙의 미역·녹색채소에는 직접 적용되지 않는다. 기저 섭취량이 낮은 시설 거주 노인 대상 결과 |
 | R020 | 골다공증 / 비타민 D 공급 식품 | HIGH | **MEDIUM** | 적용 중지 | E052 Bolland MJ, Grey A, Avenell A | 비타민 D 보충은 무작위 시험 81개 메타분석에서 골절·낙상·골밀도에 효과가 없었다. 식품(고등어·연어·달걀·버섯)으로 섭취한 경우의 골절 예방 근거는 찾지 못했다. 문헌이 권장 규칙을 뒷받침하지 않아 엔진에서 적용하지 않는다. 생선 자체는 다른 규칙(R017)에서 권장 |
@@ -41,7 +41,7 @@
 | R027 | 통풍 / 저지방 유제품 | MEDIUM | MEDIUM | 유지 | E009 Choi HK, Atkinson K, Karlson EW, Willett | 코호트에서 유제품 최고 5분위 RR 0.56 |
 | R028 | 만성콩팥병(CKD) / 고나트륨 음식 | HIGH | HIGH | 유지 | E039 McMahon EJ, Campbell KL, Bauer JD, et al | CKD 환자 대상 무작위 시험 종합에서 소금 감량이 수축기 -8.75 mmHg. 단기 시험뿐이라 장기 결과 근거는 없다 |
 | R029 | 만성콩팥병(CKD) / 고칼륨 식품/첨가물 | HIGH | **MEDIUM** | 하향 | E040 Ikizler TA, Burrowes JD, Byham-Gray LD,  | KDOQI 지침의 칼륨 권고는 고칼륨혈증이 교정되지 않을 때 식이 제한을 권하는 수준이고 권고 등급을 확인하지 못했다. 원본의 '자동 제한 금지' 조건은 타당 |
-| R030 | 만성콩팥병(CKD) / 과도한 고단백 식사 | HIGH | HIGH | 유지 | E040 Ikizler TA, Burrowes JD, Byham-Gray LD,  | KDOQI 지침이 CKD 3~5기 단백질 제한을 1A로 권고(2차 문헌으로 확인). 개별화가 필요하다는 원본 조건과 맞다 |
+| R030 | 만성콩팥병(CKD) / 과도한 고단백 식사 | HIGH | HIGH | 유지 | E040 Ikizler TA, Burrowes JD, Byham-Gray LD,  | KDOQI 지침이 CKD 3\~5기 단백질 제한을 1A로 권고(2차 문헌으로 확인). 개별화가 필요하다는 원본 조건과 맞다 |
 | R031 | 만성콩팥병(CKD) / 인(Phosphorus)·가공식품 첨가물 | MEDIUM | MEDIUM | 유지 | E051 Kalantar-Zadeh K, Gutekunst L, Mehrotra  | 인 첨가물의 흡수율이 높다는 종설 근거 |
 | R032 | 심혈관질환 / 고당·고칼로리·포화/트랜스지방 메뉴 | HIGH | HIGH | 유지 | E008 Sacks FM, Lichtenstein AH, Wu JHY, et al<br>E050 Qin P, Zhang M, Han M, et al<br>E033 Mozaffarian D, Katan MB, Ascherio A, Sta | 포화지방은 무작위 시험 근거(E008)로 HIGH 유지. 같은 규칙의 튀김(E050)·트랜스지방(E033)은 관찰 연구 근거 |
 
@@ -58,7 +58,7 @@
 | DR007 | 파킨슨약(레보도파) / 고단백 식사(약효 소진 시) | MEDIUM | MEDIUM | 유지 | E013 Cereda E, Barichella M, Pedrolli C, Pezz | 체계적 문헌고찰에서 단백질 재분배 식이가 운동 기능을 개선. 연구 이질성이 커서 MEDIUM이 타당. 제한이 아니라 시간 조절이라는 원본 조건과 일치 |
 | DR008 | 갑상선약(레보티록신) / 칼슘·철분·대두·탄닌 | MEDIUM | MEDIUM | 유지 | E022 Benvenga S, Bartolone L, Pappalardo MA, <br>E023 Singh N, Singh PN, Hershman JM | v3.2에서 검토. 커피·칼슘의 흡수 저하는 소규모 연구로 확인 |
 | DR009 | 당뇨약(메트포르민 등) / 혈당강하 겹치는 건강식품·고당 | MEDIUM | MEDIUM | 유지 | E049 Shishtar E, Sievenpiper JL, Djedovic V,  | 인삼은 무작위 시험 메타분석에서 공복혈당을 0.31 mmol/L 낮췄다(작은 효과). 당뇨약과 병용 시 저혈당을 본 근거는 아니다. 규칙의 태그 ADDED_SUGAR는 상호작용이 아니므로 제거(아래 수정 사항) |
-| DR010 | 항생제(테트라사이클린·퀴놀론) / 유제품·칼슘 | MEDIUM | MEDIUM | 유지 | E044 Neuvonen PJ, Kivistö KT, Lehto P | 교차시험에서 우유·요거트가 시프로플록사신 흡수를 30~36% 낮췄다. 대상자 7명의 소규모 연구라 MEDIUM 유지. 테트라사이클린계는 이 작업에서 확인하지 않았다 |
+| DR010 | 항생제(테트라사이클린·퀴놀론) / 유제품·칼슘 | MEDIUM | MEDIUM | 유지 | E044 Neuvonen PJ, Kivistö KT, Lehto P | 교차시험에서 우유·요거트가 시프로플록사신 흡수를 30\~36% 낮췄다. 대상자 7명의 소규모 연구라 MEDIUM 유지. 테트라사이클린계는 이 작업에서 확인하지 않았다 |
 | DR011 | 골다공증약(비스포스포네이트) / 칼슘·철분·미네랄·유제품 | MEDIUM | **HIGH** | 상향 | E021 Gertz BJ, Holland SD, Kline WF, et al | 알렌드로네이트는 임상시험에서 커피·주스와 복용 시 흡수 약 60% 감소. 복용 시간 안내(CONTROL)라 점수에는 영향이 없다 |
 | DR012 | 천식약(테오필린) / 카페인·고지방 | MEDIUM | MEDIUM | 유지 | E045 Jonkman JH, Sollie FA, Sauter R, Steinij | 교차시험(8명)에서 카페인이 테오필린 청소율을 29% 낮췄다. 소규모 약동학 연구 |
 | DR013 | 소염진통제(NSAIDs/이부프로펜·아스피린) / 알코올·자극적 음식 | HIGH | HIGH | 유지 | E046 U<br>E047 Kaufman DW, Kelly JP, Wiholm BE, et al | FDA가 일반의약품 진통제에 알코올 경고를 의무화(위장관 출혈). 환자-대조군 연구에서도 음주량에 따라 출혈 위험 증가 |
