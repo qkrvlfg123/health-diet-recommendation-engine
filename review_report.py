@@ -38,13 +38,13 @@ def main():
         count[x["판정"]] = count.get(x["판정"], 0) + 1
     md = f"""# 원본 규칙의 문헌 검토 결과
 
-원본 데이터셋의 규칙 {len(allrows)}개(질환 {len(review['disease_rules'])}개, 약물 {len(review['drug_rules'])}개)를 문헌으로 검토한 결과임.
-이 파일은 `python review_report.py`로 `data/rule_review.json`에서 생성함.
+원본 데이터셋의 규칙 {len(allrows)}개(질환 {len(review['disease_rules'])}개, 약물 {len(review['drug_rules'])}개)를 문헌으로 검토한 결과.
+이 파일은 `python review_report.py`로 `data/rule_review.json`에서 생성한다.
 
 - 판정 집계: {", ".join(f"{k} {v}개" for k, v in sorted(count.items()))}
 - 근거수준 기준: HIGH = 무작위 시험과 그 메타분석, 허가사항·규제기관 규정, 지침의 강한 권고 / MEDIUM = 관찰 연구, 조건부 권고, 전문가 합의, 소규모 약동학 연구, 증례 보고, 종설
-- 등급을 바꾸거나 적용을 중지한 규칙에는 모두 근거 문헌이 있음. "적용 중지"는 문헌이 규칙 자체를 뒷받침하지 않아 엔진에서 적용하지 않는 규칙임(삭제하지 않고 남김).
-- 문헌은 PubMed 초록과 검색 요약으로 확인함. 문헌별 확인 범위는 `data/evidence_sources.json`의 `확인수준`에 있음.
+- 등급을 바꾸거나 적용을 중지한 규칙에는 모두 근거 문헌이 있다. "적용 중지"는 문헌이 규칙 자체를 뒷받침하지 않아 엔진에서 적용하지 않는 규칙(삭제하지 않고 남겼다).
+- 문헌은 PubMed 초록과 검색 요약으로 확인했다. 문헌별 확인 범위는 `data/evidence_sources.json`의 `확인수준`에 있다.
 
 ## 질환·식품 규칙 ({len(review['disease_rules'])}개)
 
@@ -56,8 +56,8 @@ def main():
 
 ---
 
-이 검토 결과는 참고 자료임. 의료기기가 아니며 진단·처방·복약 지도를 대신하지 않음.
-문헌은 초록과 요약 수준에서 확인했고 의사·약사·영양사의 검수를 거치지 않음. 실제 식사나 약 복용에 관한 결정은 담당 의료진과 상의해야 함.
+이 검토 결과는 참고 자료. 의료기기가 아니며 진단·처방·복약 지도를 대신하지 않는다.
+문헌은 초록과 요약 수준에서 확인했고 의사·약사·영양사의 검수를 거치지 않았다. 실제 식사나 약 복용에 관한 결정은 담당 의료진과 상의해야 한다.
 """
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(md)
