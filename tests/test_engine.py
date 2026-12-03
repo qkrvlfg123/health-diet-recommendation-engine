@@ -113,6 +113,23 @@ def test_one_limit_per_disease():
     assert e["score"] == r.BASE_SCORE - 5
 
 
+def test_medium_limit_subtracts_three():
+    """MEDIUM 제한은 -3점. 역방향 시험(tests/selftest_mutations.py M06)에서 이 가중치를 바꿔도
+    깨지는 테스트가 없다는 것이 드러나 추가했다."""
+    e = ev("제육덮밥", diseases=["당뇨병"])          # R009 MEDIUM 제한 1개만 걸리는 조합
+    limits = [x for x in e["reasons"] if x["kind"] == "LIMIT"]
+    assert [x["source"] for x in limits] == ["R009"]
+    assert e["score"] == r.BASE_SCORE - 3 and e["tier"] == "CAUTION"
+
+
+def test_high_recommend_adds_three():
+    """HIGH 권장은 +3점. 역방향 시험(M07)에서 이 가중치가 덮이지 않는 것이 드러나 추가했다."""
+    e = ev("시금치나물", diseases=["고혈압"])        # R005 HIGH 권장 1개만 걸리는 조합
+    recos = [x for x in e["reasons"] if x["kind"] == "RECOMMEND"]
+    assert [x["source"] for x in recos] == ["R005"]
+    assert e["score"] == r.BASE_SCORE + 3 and e["tier"] == "RECOMMENDED"
+
+
 def test_limit_and_recommend_both_shown():
     e = ev("비빔밥", diseases=["고혈압"])      # 양념(R002) 제한 + 채소(R005) 권장
     kinds = [x["kind"] for x in e["reasons"]]

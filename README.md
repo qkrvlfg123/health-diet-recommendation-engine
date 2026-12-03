@@ -4,7 +4,7 @@
 
 고령자용 키오스크 보조 서비스 KioBridge 의 건강 추천 엔진에 쓰인 질환·약물과 식품 사이의 규칙 데이터, 그리고 그 규칙을 메뉴에 적용하는 파이썬 데모.
 
-**핵심 결과: 엔진이 쓰는 규칙 63개(질환 39 + 약물 24) · 근거 문헌 60건으로 규칙 검토 · 회귀 테스트 27개 통과**
+**핵심 결과: 엔진이 쓰는 규칙 63개(질환 39 + 약물 24) · 근거 문헌 60건으로 규칙 검토 · 회귀 테스트 29개 통과 · 테스트 자체를 역방향으로 시험(변경 13건 전부 탐지)**
 
 정답 라벨과 실사용 데이터가 없어 정확도 등 성능 지표는 없음. 확인되는 것은 테스트 통과 여부, 메뉴사전과 엔진의 일치 검사, 문헌 검토 집계.
 
@@ -229,7 +229,8 @@ xlsx 에 쓰는 값은 엔진이 실제로 사용하는 값에서 가져오고, 
 
 | 항목 | 값 | 근거 |
 |---|---|---|
-| 회귀 테스트 | 27개 중 27개 통과 (코드) | `python tests/test_engine.py` |
+| 회귀 테스트 | 29개 중 29개 통과 (코드) | `python tests/test_engine.py` |
+| 테스트 역방향 시험 | 일부러 어긋나게 바꾼 13건을 모두 FAIL 로 탐지 (코드) | `python tests/selftest_mutations.py` |
 | 데모 재실행 | 저장된 출력과 동일 (코드) | `python recommend.py` 와 [`demo_output.txt`](./demo_output.txt) 비교 |
 | 일치 검사 재실행 | 저장된 보고서와 동일 (코드) | `python consistency.py` 와 [`consistency_report.txt`](./consistency_report.txt) 비교 |
 
@@ -368,7 +369,8 @@ health-diet-recommendation-engine/
 ├── consistency.py               # 메뉴사전과 엔진 결과의 일치 검사
 ├── review_report.py             # 원본 규칙의 문헌 검토 결과 표 생성
 ├── build_xlsx.py                # 검토 결과를 반영한 데이터셋 v4.4 생성·검증
-├── tests/test_engine.py         # 회귀 테스트 27개
+├── tests/test_engine.py         # 회귀 테스트 29개
+├── tests/selftest_mutations.py  # 회귀 테스트의 역방향 시험 (규칙·코드를 일부러 어긋나게 바꿔 FAIL 확인)
 ├── demo_output.txt              # 데모 실행 결과
 ├── consistency_report.txt       # 일치 검사 결과
 ├── docs/
@@ -391,13 +393,14 @@ health-diet-recommendation-engine/
 
 ```bash
 python recommend.py          # 가상 프로필 3개의 결과 출력 (demo_output.txt 와 같은 내용)
-python tests/test_engine.py  # 회귀 테스트 27개 (pytest tests/ 로도 실행 가능)
+python tests/test_engine.py  # 회귀 테스트 29개 (pytest tests/ 로도 실행 가능)
+python tests/selftest_mutations.py  # 위 테스트가 실제로 무엇을 막는지 역방향으로 시험
 python consistency.py        # 메뉴사전과 엔진 결과의 일치 검사 (consistency_report.txt 와 같은 내용)
 python review_report.py      # 원본 규칙의 문헌 검토 결과 표 생성 (docs/rule_review.md 를 덮어씀)
 python build_xlsx.py         # 검토 결과를 반영한 데이터셋 v4.4 생성 (openpyxl 필요)
 ```
 
-`recommend.py`, `tests/test_engine.py`, `consistency.py` 는 화면에만 출력하고 파일을 바꾸지 않는다. `review_report.py` 와 `build_xlsx.py` 는 결과 파일을 다시 쓴다.
+`recommend.py`, `tests/test_engine.py`, `tests/selftest_mutations.py`, `consistency.py` 는 화면에만 출력하고 파일을 바꾸지 않는다. `review_report.py` 와 `build_xlsx.py` 는 결과 파일을 다시 쓴다.
 
 프로필을 바꿔 실행하는 예시:
 
