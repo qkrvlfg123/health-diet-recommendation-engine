@@ -1,5 +1,7 @@
 # KioBridge 건강 추천 엔진, 규칙셋과 데모
 
+[![demo](https://img.shields.io/badge/live-demo-blue)](https://kiobridge-app-swart.vercel.app/)
+
 고령자용 키오스크 보조 서비스 KioBridge 의 건강 추천 엔진에 쓰인 질환·약물과 식품 사이의 규칙 데이터, 그리고 그 규칙을 메뉴에 적용하는 파이썬 데모.
 
 **핵심 결과: 엔진이 쓰는 규칙 63개(질환 39 + 약물 24) · 근거 문헌 60건으로 규칙 검토 · 회귀 테스트 27개 통과**
