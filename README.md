@@ -13,6 +13,8 @@
 - 수치 표기: (코드)는 이 저장소의 파일이나 스크립트 실행 결과로 확인되는 값, (기록)은 문서에만 남아 있고 이 저장소에서 다시 계산할 수 없는 값. 문헌에서 인용한 수치는 `data/` 의 JSON 에 적혀 있지만 이 저장소에서 계산한 값이 아니므로 (기록)으로 표기한다.
 - 의료기기가 아니며 진단·처방을 하지 않는다. 공개된 식이 가이드라인과 문헌에 근거한 주의 안내만 제공한다.
 
+기준과 판단 기록: [`SPEC.md`](SPEC.md) (목표·데이터·규칙·검증 기준) · [`DECISIONS.md`](DECISIONS.md) (판단 기록 15건) · [`data_audit.txt`](data_audit.txt) (데이터 점검) · [`tests/repro_report.md`](tests/repro_report.md) (재실행 일치). 앞의 두 문서는 작업이 끝난 뒤 코드와 기록에서 모아 정리한 사후 문서.
+
 ## 배경
 
 KioBridge 는 키오스크 앞에서 전화번호를 누르면 사용자의 휴대폰(2G 폴더폰 포함)으로 전화가 걸려 오고, AI 에이전트와 통화하면서 주문하는 배리어프리 키오스크 보조 서비스. 팀이 서비스 전체(키오스크 화면, 전화 주문 흐름, 사용자 정보 등록 사이트, 추천 엔진)를 함께 만들었다.
@@ -231,8 +233,18 @@ xlsx 에 쓰는 값은 엔진이 실제로 사용하는 값에서 가져오고, 
 |---|---|---|
 | 회귀 테스트 | 29개 중 29개 통과 (코드) | `python tests/test_engine.py` |
 | 테스트 역방향 시험 | 일부러 어긋나게 바꾼 13건을 모두 FAIL 로 탐지 (코드) | `python tests/selftest_mutations.py` |
-| 데모 재실행 | 저장된 출력과 동일 (코드) | `python recommend.py` 와 [`demo_output.txt`](./demo_output.txt) 비교 |
-| 일치 검사 재실행 | 저장된 보고서와 동일 (코드) | `python consistency.py` 와 [`consistency_report.txt`](./consistency_report.txt) 비교 |
+| 데이터 점검 | 필수 결측 0건, ID 중복 0건, 끊긴 참조 0건 (코드) | `python data_audit.py`, [`data_audit.txt`](./data_audit.txt) |
+| 재실행 일치 | 네 스크립트를 조건을 바꿔 두 번씩 돌려 전부 일치. 커밋된 결과 파일과도 일치 (코드) | `python tests/repro_check.py`, [`tests/repro_report.md`](./tests/repro_report.md) |
+
+재실행 일치의 비교 대상은 `recommend.py`(데모 출력 223줄), `consistency.py`(일치 검사 47줄),
+`data_audit.py`(데이터 점검 51줄), `review_report.py`(문헌 검토 표), `build_xlsx.py`(데이터셋
+v4.4 xlsx)이다. xlsx 는 zip 이라 부분 단위로 비교했고, 커밋본과 47개 부분이 전부 같았다 -
+생성·수정 시각이 들어가는 `docProps/core.xml` 하나만 제외했다. 두 번째 실행은 조건을
+하나 바꾼다 - `PYTHONHASHSEED` 를 다른 값으로 두고 작업 폴더 경로도 다르게 둔다. seed 를 박는
+것이 목적이 아니라 **같은 입력에 같은 결과**가 목적이고, 두 실행만 비교하면 "둘 다 같은 식으로
+틀린" 경우를 잡지 못하므로 저장소에 커밋된 결과 파일과도 대조한다.
+
+덮지 못한 범위 - 규칙 자체의 임상적 타당성은 재실행으로 확인할 수 없다(아래 한계 절).
 
 ### 메뉴사전과 엔진의 일치 검사
 
@@ -396,9 +408,13 @@ python recommend.py          # 가상 프로필 3개의 결과 출력 (demo_outp
 python tests/test_engine.py  # 회귀 테스트 29개 (pytest tests/ 로도 실행 가능)
 python tests/selftest_mutations.py  # 위 테스트가 실제로 무엇을 막는지 역방향으로 시험
 python consistency.py        # 메뉴사전과 엔진 결과의 일치 검사 (consistency_report.txt 와 같은 내용)
+python data_audit.py         # 데이터 점검: 결측·ID 중복·끊긴 참조·분포 (data_audit.txt 와 같은 내용)
+python tests/repro_check.py  # 재실행 일치: 위 스크립트들을 조건을 바꿔 두 번씩 돌려 비교
 python review_report.py      # 원본 규칙의 문헌 검토 결과 표 생성 (docs/rule_review.md 를 덮어씀)
 python build_xlsx.py         # 검토 결과를 반영한 데이터셋 v4.4 생성 (openpyxl 필요)
 ```
+
+`build_xlsx.py` 를 뺀 전부가 표준 라이브러리만 쓴다. 설치 없이 그대로 돌아가고, CI 에서 매 커밋 실행한다.
 
 `recommend.py`, `tests/test_engine.py`, `tests/selftest_mutations.py`, `consistency.py` 는 화면에만 출력하고 파일을 바꾸지 않는다. `review_report.py` 와 `build_xlsx.py` 는 결과 파일을 다시 쓴다.
 

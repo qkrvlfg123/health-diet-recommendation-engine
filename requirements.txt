@@ -1,0 +1,13 @@
+# 엔진·테스트·검증 도구는 표준 라이브러리만 쓴다. 설치 없이 아래가 모두 돌아간다.
+#   python recommend.py
+#   python consistency.py
+#   python data_audit.py
+#   python review_report.py
+#   python tests/test_engine.py
+#   python tests/selftest_mutations.py
+#   python tests/repro_check.py
+#
+# 아래 하나는 데이터셋 xlsx 를 다시 만들 때만 필요하다(build_xlsx.py).
+# 재실행 일치를 확인한 환경의 버전으로 고정했다(tests/repro_report.md).
+
+openpyxl==3.1.5
