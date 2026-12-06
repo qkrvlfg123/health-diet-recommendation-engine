@@ -68,10 +68,115 @@ def norm(text):
     return "\n".join(lines).strip()
 
 
+
+# ---------------------------------------------------------------- 이 검사의 역방향 시험
+
+
+def _selftest_copy(dst):
+    """git 이 추적하는 파일만 복사한다."""
+    out = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"],
+                         capture_output=True, text=True, encoding="utf-8")
+    if out.returncode != 0:
+        raise RuntimeError("git ls-files 실패 - 저장소 안에서 실행해야 한다")
+    for rel in [r for r in out.stdout.split(chr(0)) if r]:
+        src, tgt = ROOT / rel, dst / rel
+        if not src.is_file():
+            continue
+        tgt.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, tgt)
+
+
+def selftest():
+    """일부러 고장 내고 이 검사가 미달을 내는지 본다.
+
+    왜 필요한지
+        이 검사가 "통과" 라고 적는 것만 봐서는 판정이 실제로 작동하는지 알 수 없다.
+        2026-12-06 에 저장소 7개에서, 대조 도구가 두 번 똑같이 실패해도 통과로 적히거나
+        커밋된 산출물과 어긋나도 참고 문구로만 남는 구멍이 드러났다. 이 저장소는 둘 다
+        미달로 세고 있었는데, 그 사실을 지키는 시험이 없었다.
+
+    대조(변조하지 않은 상태가 통과하는지)
+        변조 없이 돌리는 것이 곧 대조이고 CI 가 그 실행을 이미 한다. 그래서 여기서는
+        변조한 쪽만 돌린다.
+    """
+    def tamper_committed(d):
+        """커밋된 추천 데모 출력의 한 줄을 바꾼다 - 두 실행은 일치하고 커밋본과만 어긋난다."""
+        p = d / "demo_output.txt"
+        lines = p.read_text(encoding="utf-8").split(chr(10))
+        for i, line in enumerate(lines):
+            if line.strip() and "확인 날짜" not in line and "생성 날짜" not in line:
+                lines[i] = line + " (변조)"
+                break
+        p.write_text(chr(10).join(lines), encoding="utf-8")
+        return "커밋된 demo_output.txt 한 줄에 글자를 더함"
+
+    def tamper_review(d):
+        """커밋된 규칙 검토 문서를 바꾼다 - 다시 만든 결과와 어긋나야 한다."""
+        p = d / "docs" / "rule_review.md"
+        p.write_text(p.read_text(encoding="utf-8") + chr(10) + "- 변조된 줄" + chr(10),
+                     encoding="utf-8")
+        return "커밋된 docs/rule_review.md 에 한 줄을 더함"
+
+    def break_script(d):
+        """대상 스크립트가 0 이 아닌 코드로 끝나게 한다."""
+        p = d / "data_audit.py"
+        p.write_text("raise SystemExit(3)" + chr(10), encoding="utf-8")
+        return "data_audit.py 를 종료 코드 3 으로 끝나게 바꿈"
+
+    def shift_script(d):
+        """출력이 조건에 따라 달라지게 한다 - PYTHONHASHSEED 를 찍는다."""
+        p = d / "consistency.py"
+        head = ["import os as _o",
+                "print('HASHSEED', _o.environ.get('PYTHONHASHSEED'))"]
+        p.write_text(chr(10).join(head) + chr(10), encoding="utf-8")
+        return "consistency.py 가 PYTHONHASHSEED 를 찍고 끝나게 바꿈"
+
+    cases = [
+        ("H01 커밋된 데모 출력이 어긋남", tamper_committed, "커밋된 demo_output.txt 과 출력이 다름"),
+        ("H02 커밋된 규칙 검토 문서가 어긋남", tamper_review, "커밋된 내용과 다름"),
+        ("H03 스크립트가 0 이 아닌 코드로 끝남", break_script, "실패(코드 3)"),
+        ("H04 출력이 조건에 따라 달라짐", shift_script, "두 실행의 출력이 다름"),
+    ]
+    results = []
+    for name, mutate, expect in cases:
+        d = Path(tempfile.mkdtemp(prefix="repro_selftest_"))
+        try:
+            _selftest_copy(d)
+            what = mutate(d)
+            env = dict(os.environ)
+            env["PYTHONHASHSEED"] = "0"
+            p = subprocess.run([sys.executable, str(d / "tests" / "repro_check.py")],
+                               cwd=str(d), env=env, capture_output=True, text=True,
+                               encoding="utf-8", errors="replace")
+            said = expect in (p.stdout + p.stderr)
+            ok = p.returncode != 0 and said
+            why = f"종료 코드 {p.returncode} · {what}"
+            if not said:
+                why += f', 기대 문구 "{expect}" 가 출력에 없음'
+            results.append((name, ok, why))
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+    print("=== 재실행 일치 검사의 역방향 시험 ===")
+    print("변조한 사본에서 미달(종료 코드 0 아님)이 떠야 통과다.")
+    print("")
+    for name, ok, why in results:
+        mark = "잡아냄" if ok else "놓침"
+        print(f"  [{mark}] {name} - {why}")
+    n = sum(1 for _, ok, _ in results if ok)
+    print("")
+    print(f"{n} / {len(results)} 통과")
+    return 0 if n == len(results) else 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--write-report", action="store_true")
+    ap.add_argument("--selftest", action="store_true",
+                    help="이 검사 자체의 역방향 시험 - 일부러 고장 내고 미달이 뜨는지 본다")
     args = ap.parse_args()
+    if args.selftest:
+        return selftest()
     bad, report = [], []
 
     print("=== 재실행 일치 확인 ===")

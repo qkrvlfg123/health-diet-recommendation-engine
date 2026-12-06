@@ -23,3 +23,5 @@ jobs:
         run: python data_audit.py
       - name: 재실행 일치 (두 번 돌려 결과 비교)
         run: python tests/repro_check.py
+      - name: 재실행 일치 검사 자체의 역방향 시험
+        run: python tests/repro_check.py --selftest
