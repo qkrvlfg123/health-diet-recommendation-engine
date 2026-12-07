@@ -414,7 +414,7 @@ python review_report.py      # 원본 규칙의 문헌 검토 결과 표 생성 
 python build_xlsx.py         # 검토 결과를 반영한 데이터셋 v4.4 생성 (openpyxl 필요)
 ```
 
-`build_xlsx.py` 를 뺀 전부가 표준 라이브러리만 쓴다. 설치 없이 그대로 돌아가고, CI 에서 매 커밋 실행한다.
+`build_xlsx.py` 와 xlsx 대조를 뺀 전부가 표준 라이브러리만 쓴다. 설치 없이 그대로 돌아가고, CI 에서 매 커밋 실행한다. xlsx 시트 수를 README 와 맞춰 보는 두 항목은 `openpyxl==3.1.5` 가 필요해 CI 가 그것만 설치한다 — 없으면 그 두 항목이 미확인으로 남고 종료 코드 2 로 끝나므로, 확인하지 않은 수치가 통과로 보이는 일이 없다.
 
 `recommend.py`, `tests/test_engine.py`, `tests/selftest_mutations.py`, `consistency.py` 는 화면에만 출력하고 파일을 바꾸지 않는다. `review_report.py` 와 `build_xlsx.py` 는 결과 파일을 다시 쓴다.
 

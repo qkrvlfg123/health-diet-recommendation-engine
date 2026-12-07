@@ -18,6 +18,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 fails = []
+unchecked = []  # 대조할 값을 못 구한 항목
 checks = 0
 
 
@@ -34,7 +35,18 @@ def jload(name):
 
 
 def sheets(name):
-    import openpyxl
+    """xlsx 의 시트 수. openpyxl 이 없으면 None 을 돌려준다(터지지 않게).
+
+    None 은 '확인 못 함' 이고 '통과' 가 아니다. main() 이 그 항목을 미확인으로 세고,
+    하나라도 미확인이면 종료 코드 2 로 끝낸다. 2026-12-07 에 CI 가 이 import 에서
+    죽었는데(ModuleNotFoundError), 조용히 건너뛰게 고치면 README 의 시트 수가
+    아무에게도 대조되지 않은 채 초록으로 남는다. 그래서 CI 에 openpyxl==3.1.5 를
+    설치하는 단계를 넣었고, 그래도 없는 환경에서는 미확인으로 드러나게 둔다.
+    """
+    try:
+        import openpyxl
+    except ImportError:
+        return None
     wb = openpyxl.load_workbook(os.path.join(ROOT, "data", name), read_only=True)
     try:
         return len(wb.sheetnames)
@@ -152,6 +164,10 @@ def main():
         if not cell:
             ok(False, f"{name}: 값 칸을 집어내지 못했다")
             continue
+        if want is None:
+            # 대조할 값을 못 구한 항목(openpyxl 없음). 통과로 세지 않는다.
+            unchecked.append(name)
+            continue
         got = pick(cell, before, after, name) if before else pick(
             "@@" + cell, "@@", after, name)
         ok(got == want, f"{name}: README {got} != 데이터 파일 {want}")
@@ -161,6 +177,10 @@ def main():
         for f in fails:
             print("  -", f)
         return 1
+    if unchecked:
+        print(f"README 자료 표 {checks}개는 일치. 다만 {len(unchecked)}개 항목을 대조하지 못했다: {unchecked}")
+        print("  openpyxl==3.1.5 를 설치하면 돈다. 검사하지 않은 것을 통과로 적지 않으므로 종료 코드 2 로 끝낸다.")
+        return 2
     print(f"README 자료 표 {checks}개 전부 data/ 의 파일과 일치")
     return 0
 
