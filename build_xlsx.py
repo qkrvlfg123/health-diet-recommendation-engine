@@ -1,7 +1,7 @@
 """
-원본 데이터셋(foodcourt_dataset_v4_3.xlsx)에 문헌 검토 결과를 반영한 v4.4를 만든다.
+원본 데이터셋(foodcourt_dataset_v4_3.xlsx)에 문헌 검토 결과를 반영한 v4.4를 만듭니다.
 
-v4_3 파일은 수정하지 않는다. v4_3을 읽어 아래를 반영한 뒤 foodcourt_dataset_v4_4.xlsx 로 저장한다.
+v4_3 파일은 수정하지 않습니다. v4_3을 읽어 아래를 반영한 뒤 foodcourt_dataset_v4_4.xlsx 로 저장합니다.
 
   02_질환_식품규칙 : 검토한 근거수준·근거 문헌 ID 반영, 보완 규칙(R033~) 추가, food_tag·검토 판정 열 추가
   08_약물_식품규칙 : 검토한 근거수준·수정 사항 반영, 보완 규칙(DR018~) 추가, 검토 판정 열 추가
@@ -12,7 +12,7 @@ v4_3 파일은 수정하지 않는다. v4_3을 읽어 아래를 반영한 뒤 fo
   25_변경이력      : v4.3 → v4.4 변경 내역 (신규 시트)
 
 반영할 내용은 엔진이 실제로 쓰는 값(recommend.py가 원본 + 보완 + 검토를 합친 결과)에서 가져오므로
-xlsx와 엔진이 어긋나지 않는다. 저장 후 다시 읽어 엔진 값과 같은지 검증한다.
+xlsx와 엔진이 어긋나지 않습니다. 저장 후 다시 읽어 엔진 값과 같은지 검증합니다.
 
 실행:  pip install openpyxl  &&  python build_xlsx.py
 """
@@ -37,7 +37,7 @@ def header(ws):
 
 
 def rows_by_key(ws, key_col=1):
-    """첫 열 값 → 행 번호. 빈 행은 건너뛴다."""
+    """첫 열 값 → 행 번호. 빈 행은 건너뜁니다."""
     return {ws.cell(row=i, column=key_col).value: i for i in range(2, ws.max_row + 1)
             if ws.cell(row=i, column=key_col).value}
 
@@ -56,7 +56,7 @@ def copy_style(src, dst):
 
 
 def add_column(ws, name):
-    """헤더 오른쪽 끝에 열을 추가하고 열 번호를 돌려준다(이미 있으면 그 번호)."""
+    """헤더 오른쪽 끝에 열을 추가하고 열 번호를 돌려줍니다(이미 있으면 그 번호)."""
     head = header(ws)
     if name in head:
         return head.index(name) + 1
@@ -146,13 +146,13 @@ def build():
     for rule in r.DRUG_RULES:
         rid = rule["drug_rule_id"]
         eff = dict(rule)
-        extra = r.DRUG_RULE_EXTRA_TAGS.get(rid, [])     # 엔진이 추가로 인정하는 메뉴 태그도 데이터셋에 적는다
+        extra = r.DRUG_RULE_EXTRA_TAGS.get(rid, [])     # 엔진이 추가로 인정하는 메뉴 태그도 데이터셋에 적습니다
         eff["food_tag"] = "|".join(dict.fromkeys([t for t in rule.get("food_tag", "").split("|") if t] + extra))
         v, note = verdict(rid)
         if rid in existing:
             i = existing[rid]
             why = SUPP["drug_rules_override"].get(rid, {}).get("_변경이유", note)
-            # 원본 출처(DS…)는 남기고 문헌 ID(E…)를 덧붙인다
+            # 원본 출처(DS…)는 남기고 문헌 ID(E…)를 덧붙입니다
             eff["source_id"] = merge_ids(ws.cell(row=i, column=col["source_id"]).value,
                                          REVIEWED[rid]["source_id"], rule.get("source_id"))
             for h in head:
@@ -209,7 +209,7 @@ def build():
 
 
 def verify():
-    """저장한 v4.4를 다시 읽어 엔진이 쓰는 값과 같은지 확인한다."""
+    """저장한 v4.4를 다시 읽어 엔진이 쓰는 값과 같은지 확인합니다."""
     wb = openpyxl.load_workbook(DST)
     ws = wb["02_질환_식품규칙"]
     col = {h: i + 1 for i, h in enumerate(header(ws))}

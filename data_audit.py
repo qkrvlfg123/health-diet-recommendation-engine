@@ -1,24 +1,24 @@
-"""데이터 점검 - 규칙·사전·근거 파일의 결측, 중복, 끊긴 참조, 분포를 본다.
+"""데이터 점검 - 규칙·사전·근거 파일의 결측, 중복, 끊긴 참조, 분포를 봅니다.
 
 실행
     python data_audit.py              # 화면 출력
     python data_audit.py --write      # data_audit.txt 를 갱신
 
-표준 라이브러리만 쓴다. 이 엔진의 입력은 사람이 손으로 채운 규칙 데이터라, 모델 데이터처럼
-이상값 분포를 보는 대신 아래를 본다.
+표준 라이브러리만 씁니다. 이 엔진의 입력은 사람이 손으로 채운 규칙 데이터라, 모델 데이터처럼
+이상값 분포를 보는 대신 아래를 봅니다.
 
   1. 건수와 ID 중복
   2. 필수 항목의 결측(빈 문자열, "-", null 포함)
   3. 끊긴 참조 - 보완 규칙과 문헌 검토의 source_id(E0xx)가 evidence_sources.json 에 있는지,
      약물 규칙의 drug_id 가 약물사전에 있는지. 원본 규칙의 source_id(S0xx·DS0xx)는 원본
-     xlsx 의 자체 번호이고 저장소에 그 목록이 없어 대조하지 않는다(아래 4절에 건수만 적는다).
-     메뉴사전의 '관련 규칙' 열은 사람이 적은 설명문이라 문자열로 대조하지 않는다 -
-     엔진이 실제로 그 조합에 규칙을 적용하는지는 consistency.py 가 비교한다.
+     xlsx 의 자체 번호이고 저장소에 그 목록이 없어 대조하지 않습니다(아래 4절에 건수만 적습니다).
+     메뉴사전의 '관련 규칙' 열은 사람이 적은 설명문이라 문자열로 대조하지 않습니다 -
+     엔진이 실제로 그 조합에 규칙을 적용하는지는 consistency.py 가 비교합니다.
   4. 분포 편향 - action, 근거수준, 확인수준이 한쪽에 몰려 있는지
   5. 키워드 정규식이 비어 있거나 모든 메뉴에 걸리는지
 
-종료 코드 0 이면 끊긴 참조와 필수 결측이 없음, 1 이면 그 목록을 출력한다.
-분포는 판정하지 않고 숫자만 적는다 - 치우침 자체는 결함이 아니다.
+종료 코드 0 이면 끊긴 참조와 필수 결측이 없음, 1 이면 그 목록을 출력합니다.
+분포는 판정하지 않고 숫자만 적습니다 - 치우침 자체는 결함이 아닙니다.
 """
 import argparse
 import json
@@ -98,7 +98,7 @@ def main():
 
     out.append("## 2. 필수 항목 결측")
     out.append("")
-    out.append('빈 문자열, "-", null 을 결측으로 센다.')
+    out.append('빈 문자열, "-", null 을 결측으로 셉니다.')
     out.append("")
     out.append("| 파일 | 항목 | 결측 건수 |")
     out.append("| --- | --- | --- |")
@@ -117,7 +117,7 @@ def main():
 
     out.append("## 3. 끊긴 참조")
     out.append("")
-    out.append("E0xx 를 가리키는 참조(보완 규칙, 문헌 검토)와 drug_id 참조만 대조한다. 기준은")
+    out.append("E0xx 를 가리키는 참조(보완 규칙, 문헌 검토)와 drug_id 참조만 대조합니다. 기준은")
     out.append("이 파일 머리말 3절 참고.")
     out.append("")
     broken = []
@@ -173,7 +173,7 @@ def main():
     out.append(f"- 근거 문헌 {len(evidence['sources'])}건의 연구설계: 서로 다른 표기 {len(c)}가지. "
                "가장 많은 다섯 가지 "
                + " · ".join(f"{k} {v}" for k, v in c.most_common(5)))
-    out.append("  (연구설계는 문헌마다 자유 서술로 적어 두었다. 전체 목록은 "
+    out.append("  (연구설계는 문헌마다 자유 서술로 적어 두었습니다. 전체 목록은 "
                "`data/evidence_sources.json` 참고)")
     n_origin_src = sum(1 for r in base["disease_food_rules"] + base["drug_food_rules"]
                        if not is_empty(r.get("source_id")))

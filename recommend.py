@@ -1,7 +1,7 @@
 """
 KioBridge 건강 추천 엔진 (규칙 기반 필터링 데모) v3
 
-사용자 프로필(질환·복용약·알레르기)을 입력하면 메뉴 사전의 각 메뉴를 다섯 등급으로 나눈다.
+사용자 프로필(질환·복용약·알레르기)을 입력하면 메뉴 사전의 각 메뉴를 다섯 등급으로 나눕니다.
 
   제외   : 알레르기 성분 포함 (후보에서 완전히 제외)
   주의   : 질환·약물 규칙 중 제한(LIMIT) 규칙에 해당
@@ -11,24 +11,24 @@ KioBridge 건강 추천 엔진 (규칙 기반 필터링 데모) v3
 
 v3에서 고친 점 (v2의 오류)
 --------------------------
-1. 규칙-태그 연결을 글자 포함 검사에서 명시적 매핑으로 바꿨다.
+1. 규칙-태그 연결을 글자 포함 검사에서 명시적 매핑으로 바꿨습니다.
    v2는 규칙 설명문에 '탕'이라는 글자가 있으면 국물(SOUP) 태그와 연결했는데,
-   '설탕' 규칙에도 '탕'이 들어 있어 모든 국물 메뉴에 "시럽이나 설탕을 빼고 주문할까요?"가 붙었다.
-   이제 data/rule_tag_map.json 에 규칙 ID별로 태그를 직접 적는다.
-2. 규칙에 걸리지 않은 메뉴를 "안심하고 고르기 좋은 메뉴"로 표시하지 않는다.
+   '설탕' 규칙에도 '탕'이 들어 있어 모든 국물 메뉴에 "시럽이나 설탕을 빼고 주문할까요?"가 붙었습니다.
+   이제 data/rule_tag_map.json 에 규칙 ID별로 태그를 직접 적습니다.
+2. 규칙에 걸리지 않은 메뉴를 "안심하고 고르기 좋은 메뉴"로 표시하지 않습니다.
    v2는 걸린 규칙이 없으면 기본 점수 그대로 최상위에 올라, 고혈압·당뇨 프로필에
-   삼겹살·곱창·후라이드치킨이 1~5위로 추천됐다. 규칙이 없다는 것은 판단 근거가 없다는 뜻이다.
-3. 약물 규칙도 메뉴명 키워드로 매칭한다(크랜베리주스-와파린 등이 누락되던 문제).
-4. 약물 규칙의 CONTROL(복용 시간 조절)은 감점하지 않고 안내만 한다. 제한이 아니기 때문이다.
-5. 권장 규칙과 제한 규칙이 함께 걸리면 둘 다 보여 준다(v2는 권장 사유를 버렸다).
-6. 조건부 제한 규칙이 보류된 메뉴는 권장하지 않는다.
-   v2는 고혈압+CKD(검사 미확인) 프로필에 칼륨이 많은 시금치나물을 채소 권장 규칙만으로 추천했다.
-   제한을 자동으로 걸지 않는 것과 적극적으로 권하는 것은 다르므로 '판단 보류'로 따로 표시한다.
+   삼겹살·곱창·후라이드치킨이 1~5위로 추천됐습니다. 규칙이 없다는 것은 판단 근거가 없다는 뜻입니다.
+3. 약물 규칙도 메뉴명 키워드로 매칭합니다(크랜베리주스-와파린 등이 누락되던 문제).
+4. 약물 규칙의 CONTROL(복용 시간 조절)은 감점하지 않고 안내만 합니다. 제한이 아니기 때문입니다.
+5. 권장 규칙과 제한 규칙이 함께 걸리면 둘 다 보여 줍니다(v2는 권장 사유를 버렸습니다).
+6. 조건부 제한 규칙이 보류된 메뉴는 권장하지 않습니다.
+   v2는 고혈압+CKD(검사 미확인) 프로필에 칼륨이 많은 시금치나물을 채소 권장 규칙만으로 추천했습니다.
+   제한을 자동으로 걸지 않는 것과 적극적으로 권하는 것은 다르므로 '판단 보류'로 따로 표시합니다.
 
 근거 데이터: foodcourt_dataset(22시트) 중 15_메뉴사전 / 02_질환_식품규칙 / 08_약물_식품규칙 / 14_약물사전을
 JSON으로 변환한 data/*.json.
 
-의료기기가 아니며 진단·처방을 하지 않는다. 공개 식이 가이드라인 기반의 주의 안내만 제공한다.
+의료기기가 아니며 진단·처방을 하지 않습니다. 공개 식이 가이드라인 기반의 주의 안내만 제공합니다.
 """
 
 import json
@@ -54,8 +54,8 @@ DRUG_RULE_EXTRA_TAGS = _TAG_MAP["drug_rules_extra"]
 
 
 def _apply_supplement():
-    """문헌 근거로 추가·수정한 내용(data/rules_supplement.json)을 원본 데이터 위에 덧씌운다.
-    원본 파일은 수정하지 않으므로 어떤 규칙이 원본이고 어떤 규칙이 보완인지 추적할 수 있다."""
+    """문헌 근거로 추가·수정한 내용(data/rules_supplement.json)을 원본 데이터 위에 덧씌웁니다.
+    원본 파일은 수정하지 않으므로 어떤 규칙이 원본이고 어떤 규칙이 보완인지 추적할 수 있습니다."""
     supp = _load("rules_supplement.json")
     DISEASE_RULES.extend(supp.get("disease_rules_add", []))
     DRUG_DICT.extend(supp.get("drug_dictionary_add", []))
@@ -63,21 +63,21 @@ def _apply_supplement():
     overrides = supp.get("drug_rules_override", {})
     for rule in DRUG_RULES:
         for key, value in overrides.get(rule["drug_rule_id"], {}).items():
-            if not key.startswith("_"):      # "_변경이유" 같은 설명 필드는 규칙에 넣지 않는다
+            if not key.startswith("_"):      # "_변경이유" 같은 설명 필드는 규칙에 넣지 않습니다
                 rule[key] = value
     extra_tags = supp.get("menu_tags_add", {})
     for m in MENU:
         add = [t for t in extra_tags.get(m.get("menu_id"), []) if t not in m.get("food_tag", "").split("|")]
         if add:
             m["food_tag"] = "|".join([m.get("food_tag", "")] + add)
-    # 원본 규칙의 문헌 검토 결과(data/rule_review.json): 검토한 근거수준을 덧씌운다.
-    # 원본 값은 rule_review.json 의 '원본_근거수준'과 원본 규칙 파일에 그대로 남아 있다.
+    # 원본 규칙의 문헌 검토 결과(data/rule_review.json): 검토한 근거수준을 덧씌웁니다.
+    # 원본 값은 rule_review.json 의 '원본_근거수준'과 원본 규칙 파일에 그대로 남아 있습니다.
     review = _load("rule_review.json")
     reviewed = {x["id"]: x for x in review["disease_rules"] + review["drug_rules"]}
     for rule in DISEASE_RULES:
         if rule["rule_id"] in reviewed:
             rule["근거수준"] = reviewed[rule["rule_id"]]["검토_근거수준"]
-            # 문헌이 규칙 자체를 뒷받침하지 않아 '적용 중지'로 판정된 규칙 (삭제하지 않고 표시만 한다)
+            # 문헌이 규칙 자체를 뒷받침하지 않아 '적용 중지'로 판정된 규칙 (삭제하지 않고 표시만 합니다)
             rule["_inactive"] = reviewed[rule["rule_id"]].get("적용") is False
     for rule in DRUG_RULES:
         if rule["drug_rule_id"] in reviewed:
@@ -90,12 +90,12 @@ SUPPLEMENT = _apply_supplement()
 EVIDENCE = {e["id"]: e for e in _load("evidence_sources.json")["sources"]}
 
 BASE_SCORE = 10
-# 점수는 등급 안에서의 정렬과 설명을 위한 데모용 값이다(임상적으로 보정된 값이 아님).
+# 점수는 등급 안에서의 정렬과 설명을 위한 데모용 값입니다(임상적으로 보정된 값이 아님).
 LIMIT_WEIGHT = {"HIGH": -5, "MEDIUM": -3}
 RECOMMEND_WEIGHT = {"HIGH": 3, "MEDIUM": 2}
 DRUG_WEIGHT = {"HIGH": -6, "MEDIUM": -3}
 
-# '규칙 없음' 등급 메뉴에 덧붙이는 일반 특성 표시. 프로필과 무관하게 메뉴 자체의 특성을 알려 준다.
+# '규칙 없음' 등급 메뉴에 덧붙이는 일반 특성 표시. 프로필과 무관하게 메뉴 자체의 특성을 알려 줍니다.
 GENERAL_NOTE = {
     "FRIED": "튀김",
     "SAT_FAT": "고지방",
@@ -126,11 +126,11 @@ def menu_name(menu_row):
 
 
 def keyword_hit(keyword_field, name):
-    """규칙의 키워드 예시 중 메뉴명에 해당하는 키워드를 돌려준다(없으면 None).
+    """규칙의 키워드 예시 중 메뉴명에 해당하는 키워드를 돌려줍니다(없으면 None).
 
     - 두 글자 이상 키워드: 메뉴명에 포함되면 매칭 ('케이크' in '치즈케이크')
     - 한 글자 키워드('국', '탕', '죽' 등): 메뉴명 단어의 끝 글자일 때만 매칭.
-      포함 검사로 하면 '국'이 '국수'에, '탕'이 '설탕'에 걸린다.
+      포함 검사로 하면 '국'이 '국수'에, '탕'이 '설탕'에 걸립니다.
     """
     parts = [p for p in re.split(r"[/()\s]+", name) if p]
     for kw in keyword_field.split("|"):
@@ -146,7 +146,7 @@ def keyword_hit(keyword_field, name):
 
 
 def match_rule(rule_id, keyword_field, rule_tags, menu_row):
-    """규칙이 메뉴에 해당하는지 판정. (매칭 여부, 근거 문자열, 키워드 매칭 여부)를 돌려준다."""
+    """규칙이 메뉴에 해당하는지 판정. (매칭 여부, 근거 문자열, 키워드 매칭 여부)를 돌려줍니다."""
     kw = keyword_hit(keyword_field, menu_name(menu_row))
     if kw:
         return True, f"메뉴명 키워드 '{kw}'", True
@@ -157,13 +157,13 @@ def match_rule(rule_id, keyword_field, rule_tags, menu_row):
 
 
 def _pick(candidates):
-    """한 질환(또는 약)에서 여러 규칙이 걸렸을 때 대표 1개를 고른다.
+    """한 질환(또는 약)에서 여러 규칙이 걸렸을 때 대표 1개를 고릅니다.
     영향이 큰 규칙 우선, 같으면 메뉴명 키워드로 걸린(더 구체적인) 규칙 우선."""
     return sorted(candidates, key=lambda c: (-abs(c["weight"]), not c["by_keyword"]))[0]
 
 
 def evaluate_menu(menu_row, profile):
-    """메뉴 하나를 평가해 등급·점수·사유를 돌려준다."""
+    """메뉴 하나를 평가해 등급·점수·사유를 돌려줍니다."""
     tags = menu_tags(menu_row)
     reasons = []
     deferred = []   # 조건이 확인되지 않아 적용을 보류한 규칙 ID
@@ -190,7 +190,7 @@ def evaluate_menu(menu_row, profile):
             if not matched:
                 continue
             if action == "CONDITIONAL_LIMIT":
-                # 검사·의료진 설정이 없으면 자동으로 제한하지 않는다(16_복합질환_충돌의 원칙)
+                # 검사·의료진 설정이 없으면 자동으로 제한하지 않습니다(16_복합질환_충돌의 원칙)
                 if not profile.ckd_lab_confirmed:
                     deferred.append(rule["rule_id"])
                     continue
@@ -226,7 +226,7 @@ def evaluate_menu(menu_row, profile):
             entry = dict(source=rule["drug_rule_id"], basis=basis, by_keyword=by_kw,
                          msg=f"[{drug.get('약물군', '복용약')}] {rule.get('서비스 문구 예시', '')}")
             if rule.get("action") == "CONTROL":
-                # 먹지 말라는 규칙이 아니라 복용 시간 간격을 두라는 안내 → 감점하지 않는다
+                # 먹지 말라는 규칙이 아니라 복용 시간 간격을 두라는 안내 → 감점하지 않습니다
                 hits.append(dict(entry, kind="DRUG_TIMING", weight=0))
             else:
                 hits.append(dict(entry, kind="DRUG_LIMIT", weight=DRUG_WEIGHT.get(rule.get("근거수준", ""), -3)))
@@ -251,14 +251,14 @@ def evaluate_menu(menu_row, profile):
 
 
 def recommend(profile):
-    """전체 메뉴를 평가해 등급별 목록으로 돌려준다."""
+    """전체 메뉴를 평가해 등급별 목록으로 돌려줍니다."""
     result = {"RECOMMENDED": [], "HOLD": [], "NO_RULE": [], "CAUTION": [], "EXCLUDED": []}
     for m in MENU:
         e = evaluate_menu(m, profile)
         result[e["tier"]].append(e)
     result["RECOMMENDED"].sort(key=lambda e: -e["score"])
     result["CAUTION"].sort(key=lambda e: e["score"])
-    # 규칙 없음: 일반 특성 표시가 없는 메뉴를 앞에 둔다
+    # 규칙 없음: 일반 특성 표시가 없는 메뉴를 앞에 둡니다
     result["NO_RULE"].sort(key=lambda e: len(e["general_notes"]))
     return result
 
